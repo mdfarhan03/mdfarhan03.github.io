@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Explore Md Farhan's interactive 3D portfolio." />
+    <title>Md Farhan | 3D Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- 3D Viewport -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Scroll Track (Controls Camera Choreography) -->
+    <div class="scroll-track"></div>
+
+    <!-- Subtle Cinematic HUD -->
+    <div class="vignette"></div>
+
+    <div class="hud-top">
+        <span class="chapter-dot"></span>
+        <span id="chapter-label">OUTSIDE THE DOOR</span>
+    </div>
+
+    <div class="scroll-hint" id="scroll-hint">
+        <span>SCROLL TO ENTER</span>
+        <div class="scroll-line"></div>
+    </div>
+
+    <div class="progress-rail">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Three.js ES Module Import Map -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
