@@ -17,15 +17,11 @@
     <!-- Subtle Cinematic HUD -->
     <div class="vignette"></div>
     <!-- Mobile Portrait Rotate Notice -->
-    <div class="rotate-overlay" id="rotate-overlay">
-        <div class="rotate-card">
-            <div class="phone-icon"></div>
-            <h2>Rotate Your Phone</h2>
-            <p>For the best cinematic experience, please rotate your device horizontally.</p>
-            <button onclick="document.getElementById('rotate-overlay').style.display='none'">
-                Continue Anyway
-            </button>
-        </div>
+    <!-- Compact Mobile Rotate Box -->
+    <div class="rotate-box" id="rotate-box">
+        <span class="rotate-icon">↻</span>
+        <span>Rotate for better experience</span>
+        <button class="rotate-close" onclick="document.getElementById('rotate-box').style.display='none'">×</button>
     </div>
 
     <div class="hud-top">

@@ -176,38 +176,52 @@ html, body {
     cursor: pointer;
 }
 
-/* Animated rotating phone icon */
-.phone-icon {
-    width: 34px;
-    height: 58px;
-    margin: 0 auto;
-    border: 2.5px solid #ffb85c;
-    border-radius: 6px;
-    position: relative;
-    animation: rotatePhone 2.2s infinite ease-in-out;
-}
-
-.phone-icon::after {
-    content: '';
-    position: absolute;
-    bottom: 5px;
+/* Compact Mobile Portrait Rotate Box */
+.rotate-box {
+    display: none;
+    position: fixed;
+    bottom: 24px;
     left: 50%;
     transform: translateX(-50%);
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #ffb85c;
+    z-index: 9999;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    background: rgba(18, 14, 11, 0.92);
+    border: 1px solid #ffb85c;
+    border-radius: 30px;
+    color: #f5ead7;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+    pointer-events: auto;
 }
 
-@keyframes rotatePhone {
-    0%, 20% { transform: rotate(0deg); }
-    50%, 70% { transform: rotate(-90deg); }
-    100% { transform: rotate(0deg); }
+.rotate-icon {
+    display: inline-block;
+    font-size: 1.15rem;
+    color: #ffb85c;
+    animation: spinSign 2s linear infinite;
 }
 
-/* Only show on mobile/tablet screens held vertically */
-@media (max-width: 900px) and (orientation: portrait) {
-    .rotate-overlay {
+.rotate-close {
+    background: none;
+    border: none;
+    color: rgba(245, 234, 215, 0.7);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding-left: 4px;
+}
+
+@keyframes spinSign {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Shows on any portrait screen up to 1024px wide */
+@media screen and (max-width: 1024px) and (orientation: portrait) {
+    .rotate-box {
         display: flex;
     }
 }
