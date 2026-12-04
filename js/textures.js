@@ -564,18 +564,18 @@ export function createBeachSignTexture() {
     ctx.shadowColor = 'rgba(0,0,0,0.85)';
     ctx.shadowBlur = 10;
 
-    ctx.fillStyle = '#ffd599';
-    ctx.font = 'bold 58px Georgia, serif';
-    ctx.fillText('Thanks for exploring my portfolio!', 512, 150);
-
     ctx.fillStyle = '#f5ead7';
     ctx.font = '38px "Segoe UI", sans-serif';
-    ctx.fillText('Step inside and explore', 512, 260);
-    ctx.fillText('my 3D portfolio.', 512, 320);
+    ctx.fillText('"Every creation starts as a quiet idea', 512, 160);
+    ctx.fillText('in a messy room."', 512, 218);
 
     ctx.fillStyle = '#d8b27c';
     ctx.font = 'italic 34px Georgia, serif';
-    ctx.fillText('— Md Farhan', 512, 440);
+    ctx.fillText('Thank you for stepping into mine.', 512, 340);
+
+    ctx.fillStyle = '#f5ead7';
+    ctx.font = '22px "Segoe UI", sans-serif';
+    ctx.fillText('— Md Farhan, B.Tech Electrical Engg. (ZHCET, AMU)', 512, 404);
 
     return finalizeTexture(c);
 }
