@@ -1,56 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Explore Md Farhan's interactive 3D portfolio." />
-    <title>Md Farhan | 3D Portfolio</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050608">
+  <title>Md Farhan | Portfolio</title>
+  <meta name="description" content="Md Farhan, Electrical Engineering at AMU: power electronics, embedded hardware and AI/ML.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Caveat:wght@500;700&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- 3D Viewport -->
-    <canvas id="webgl-canvas"></canvas>
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <canvas id="grain"></canvas>
 
-    <!-- Scroll Track (Controls Camera Choreography) -->
-    <div class="scroll-track"></div>
+  <div id="captions"></div>
 
-    <!-- Subtle Cinematic HUD -->
-    <div class="vignette"></div>
-    <!-- Mobile Portrait Rotate Notice -->
-    <!-- Compact Mobile Rotate Box -->
-    <div class="rotate-box" id="rotate-box">
-        <span class="rotate-icon">↻</span>
-        <span>Rotate for better experience</span>
-        <button class="rotate-close" onclick="document.getElementById('rotate-box').style.display='none'">×</button>
+  <div id="hint"><span>Scroll to open the door</span><b></b></div>
+  <div id="end"><span>- Md Farhan</span></div>
+
+  <nav id="nav" aria-label="Chapters"></nav>
+  <div id="track"><div id="bar"></div></div>
+
+  <div id="start" role="dialog" aria-labelledby="portfolio-title">
+    <div class="start-card">
+      <p class="start-kicker">Interactive portfolio</p>
+      <h1 id="portfolio-title">Md Farhan</h1>
+      <p class="start-role">Electrical Engineering, AMU.<br>Power electronics and AI/ML.</p>
+      <p class="start-help">Walk with W/S, turn with A/D, or use the touch joystick.<br>Tap glowing markers to explore.</p>
+      <div class="start-actions">
+        <button id="enter" type="button">Enter the room</button>
+        <button id="quick" type="button">Quick view</button>
+      </div>
     </div>
+  </div>
+  <button id="quick2">Quick view</button>
+  <div id="joy"><i></i></div>
+  <div id="toast" role="status"></div>
+  <div id="pop" role="dialog"><section><button id="close">Close</button><div></div></section></div>
 
-    <div class="hud-top">
-        <span class="chapter-dot"></span>
-        <span id="chapter-label">OUTSIDE THE DOOR</span>
-    </div>
+  <div id="loader">
+    <div class="ring"></div>
+    <p id="load-msg">Loading…</p>
+  </div>
 
-    <div class="scroll-hint" id="scroll-hint">
-        <span>SCROLL TO ENTER</span>
-        <div class="scroll-line"></div>
-    </div>
+  <div id="scroll-space"></div>
 
-    <div class="progress-rail">
-        <div class="progress-fill" id="progress-fill"></div>
-    </div>
-
-    <!-- GSAP + ScrollTrigger -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-    <!-- Three.js ES Module Import Map -->
-    <script type="importmap">
-        {
-            "imports": {
-                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-            }
-        }
-    </script>
-
-    <script type="module" src="js/main.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

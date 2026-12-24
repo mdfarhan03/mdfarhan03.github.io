@@ -1,17 +1,24 @@
-# Md Farhan | 3D Portfolio
+# Md Farhan - The Room (cinematic 3D portfolio)
 
-An interactive, scroll-controlled 3D portfolio experience built with Three.js and GSAP.
+## Run it
+1. Unzip the folder and open it in VS Code.
+2. Right-click `index.html` -> **Open with Live Server** (or just double-click index.html - it also works from file://).
+3. Click "Enter the room". W/S walk, A/D turn, or use the on-screen joystick. Click or tap the glowing dots.
+   Lighting follows the clock; force it with ?time=morning, day, evening or night. Sensitivity: TURN / WALK_SPEED in js/game.js.
 
-## Run locally
+No images and no npm needed: every texture/object is generated in code. three.js is included locally (js/three.min.js).
+Internet is only used for the optional Google Fonts (Cinzel, Caveat, Permanent Marker, Special Elite); without it the page falls back to system fonts.
 
-Serve this folder with a local web server, then open its URL in a browser. For example:
+## Files
+- index.html         page shell + overlays
+- css/style.css      captions, nav dots, loader, vignette
+- js/config.js       <-- EDIT YOUR TEXT HERE (name plate, certificates, schedule, captions, quotes, final board)
+- js/textures.js     procedural canvas textures (walls, floor, certificates, posters, sky, sand...)
+- js/props.js        3D objects (door, bed, desk, laptop with live screen, medals, trophies, fan, cables, birds, palms...)
+- js/world.js        builds hallway, room, window, beach and places everything
+- js/main.js         renderer, flicker lights, scroll-driven camera path, captions
 
-```powershell
-python -m http.server 8000
-```
-
-Open `http://localhost:8000`. The page loads Three.js and GSAP from CDNs, so an internet connection is required.
-
-## Deployment
-
-This is a static site and can be published from the repository root with GitHub Pages.
+## Tweaks
+- New objects, popups (report, exam paper), alarm timing and walkable areas: js/game.js.
+- Achievements: js/config.js (add an optional `detail` line to any entry).
+- Slow computer? Open index.html?low
