@@ -30,13 +30,13 @@
 
   function build(scene) {
     // portfolio spots: sign + tap target
-    const sign = (t, px, py, pz, ry) => { label(scene, t, 0.9, 0.18, '#3a2416', '#f3d58c', px, py, pz).rotation.y = ry || 0; };
-    sign('Awards', 0, 2.1, -9.7); hot(scene, 2.3, 1.2, 0.5, 0, 1.3, -9.7, show('awards'));
-    sign('Certificates', -3.25, 2.1, -9.9); hot(scene, 1.6, 0.9, 0.3, -3.25, 1.4, -9.85, () => popup(certs()));
-    sign('V2I and drone', 2.2, 1.15, -9.9); hot(scene, 1.0, 0.45, 0.6, 2.2, 0.75, -9.6, show('builds'));
-    sign('About me', -3, 1.3, -0.14, PI); hot(scene, 1.5, 0.9, 0.3, -3, 1.9, -0.25, show('about'));
-    sign('Experience', 3, 1.15, -0.14, PI); hot(scene, 1.6, 1.0, 0.3, 2.8, 1.85, -0.25, show('experience'));
-    sign('Contact', -13.6, 3.0, -10.5, PI / 2); hot(scene, 0.4, 1.6, 3.5, -13.7, 1.4, -10.5, show('contact'));
+    const sign = (t, px, py, pz, ry, fn) => { const o = label(scene, t, 0.9, 0.22, '#3a2416', '#f3d58c', px, py, pz); o.rotation.y = ry || 0; o.userData.fn = fn; hits.push(o); };
+    sign('Awards', 0, 2.1, -9.7, 0, show('awards')); hot(scene, 2.3, 1.2, 0.5, 0, 1.3, -9.7, show('awards'));
+    sign('Certificates', -3.25, 2.1, -9.9, 0, () => popup(certs())); hot(scene, 1.6, 0.9, 0.3, -3.25, 1.4, -9.85, () => popup(certs()));
+    sign('V2I and drone', 2.2, 1.15, -9.9, 0, show('builds')); hot(scene, 1.0, 0.45, 0.6, 2.2, 0.75, -9.6, show('builds'));
+    sign('About me', -3, 1.3, -0.14, PI, show('about')); hot(scene, 1.5, 0.9, 0.3, -3, 1.9, -0.25, show('about'));
+    sign('Experience', 3, 1.15, -0.14, PI, show('experience')); hot(scene, 1.6, 1.0, 0.3, 2.8, 1.85, -0.25, show('experience'));
+    sign('Contact', -13.6, 3.0, -10.5, PI / 2, show('contact')); hot(scene, 0.4, 1.6, 3.5, -13.7, 1.4, -10.5, show('contact'));
 
     // projects laptop and phone on the study table (desk local coords)
     const desk = W.desk;
@@ -110,7 +110,7 @@
       if (z > 0) return;
       m.set(cx / innerWidth * 2 - 1, 1 - cy / innerHeight * 2); ray.setFromCamera(m, cam);
       const h = ray.intersectObjects(hits)[0]; if (!h) return;
-      if (h.distance > 5) return toast('Walk a little closer');
+      if (h.distance > 8) return toast('Walk a little closer');
       if (document.exitPointerLock) document.exitPointerLock();
       h.object.userData.fn();
     }
@@ -124,7 +124,7 @@
     pad.addEventListener('pointermove', (e) => { if (e.pointerId === joy) move(e); });
     ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => pad.addEventListener(n, (e) => { if (e.pointerId === joy) release(); }));
     // tap or click a glowing dot to interact
-    cv.addEventListener('pointerdown', (e) => use(e.clientX, e.clientY));
+    cv.addEventListener('click', (e) => use(e.clientX, e.clientY));
     const MAP = { KeyW: 'f', KeyS: 'b', KeyA: 'l', KeyD: 'r' };
     addEventListener('keydown', (e) => { if (e.code === 'Escape') $('#pop').className = ''; if (MAP[e.code]) { keys[MAP[e.code]] = 1; e.preventDefault(); } });
     addEventListener('keyup', (e) => { if (MAP[e.code]) keys[MAP[e.code]] = 0; });
@@ -175,7 +175,7 @@
 
   RM.game = {
     init(scene, camera, world, renderer) {
-      cam = camera; W = world; ren = renderer; build(scene); lighting(scene); controls();
+      window.__hits = hits; cam = camera; W = world; ren = renderer; build(scene); lighting(scene); controls();
       ren.shadowMap.autoUpdate = false; // shadows redraw only when something moves: much smoother
     },
     update(dt) {
